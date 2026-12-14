@@ -186,7 +186,7 @@ footer{font-size:14px;color:var(--soft)}
 
 <section class="band budget" id="budget" hidden>
  <div class="wrap">
-  <div class="head"><div><h2 id="bTitle">Your service budget</h2><p>Claude looks over your budget and suggests where it can do the most good for the causes you care about. Nothing counts and nothing is given until you say yes, and you give on each organizer&rsquo;s own page.</p></div></div>
+  <div class="head"><div><h2 id="bTitle">Your service budget</h2><p>Your AI looks over your budget and suggests where it can do the most good for the causes you care about. Nothing counts and nothing is given until you say yes, and you give on each organizer&rsquo;s own page.</p></div></div>
   <div class="bnums">
    <div class="bnum"><b id="bAmt">$0</b><span>this month</span></div>
    <div class="bnum"><b id="bGiven">$0</b><span>given</span></div>
@@ -195,7 +195,7 @@ footer{font-size:14px;color:var(--soft)}
   </div>
   <div class="bbar"><i id="bBar" style="width:0%"></i><i id="bBar2" class="b2" style="width:0%"></i></div>
   <div class="bcols">
-   <div class="bbox"><h3>Claude suggests</h3><p class="bhint">Reply with the numbers you approve, like &ldquo;yes to 1 and 3&rdquo;.</p><ul class="blist sug" id="bSug"></ul><p class="bwarn" id="bWarn" hidden></p></div>
+   <div class="bbox"><h3>Your AI suggests</h3><p class="bhint">Reply with the numbers you approve, like &ldquo;yes to 1 and 3&rdquo;.</p><ul class="blist sug" id="bSug"></ul><p class="bwarn" id="bWarn" hidden></p></div>
    <div class="bbox"><h3>Approved, ready to give</h3><ul class="blist" id="bOk"></ul><h3 class="mt">Given so far</h3><ul class="blist" id="bLog"></ul></div>
   </div>
  </div>
@@ -316,7 +316,7 @@ const draw=()=>{
  $('#tFrom').textContent=MODES[mode].label+' idea for today';
  const firstKey=Object.keys(D).sort()[0];
  const ended=DATA.last&&today>pd(DATA.last);
- $('#tGood').textContent=ended?'This calendar has ended. Ask Claude to update your Service Engine.':(dayText(today)||(today<pd(firstKey||key(today))&&D[firstKey]&&D[firstKey][mode])||'Ask Claude to update your Service Engine');
+ $('#tGood').textContent=ended?'This calendar has ended. Ask your AI to update your Service Engine.':(dayText(today)||(today<pd(firstKey||key(today))&&D[firstKey]&&D[firstKey][mode])||'Ask your AI to update your Service Engine');
  const soon=O.filter(x=>x.end&&pd(x.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end)).slice(0,4);const unc=x=>x.status==='watching'?' (not confirmed yet)':'';
  $('#soon').innerHTML=soon.length?soon.map(x=>{const n=Math.round((pd(x.end)-today)/DAY);const w=n===0?'Today':n===1?'Tomorrow':fmt(pd(x.end),{month:'short',day:'numeric'});return `<li><span class="when${n===0?' now':''}">${esc(w)}</span><span>${esc(x.name+unc(x))}</span></li>`}).join(''):'<li><span class="when">Open</span><span>Nothing closing soon. Everything here is open for now.</span></li>';
  $('#listH').textContent=mode==='virtual'?'Ways to help from home':'Ways to help near you';
@@ -342,7 +342,7 @@ const draw=()=>{
 <h3>${esc(x.name)}</h3><div class="org">${esc(x.org)}</div>
 <div class="row"><b>When:</b> ${esc(x.when)}</div><div class="row"><b>${x.mode==='virtual'?'For':'Where'}:</b> ${esc(x.where)}</div><div class="row">${esc(x.details)}</div>${fund}
 ${(age||(x.causes||[]).length)?`<div class="kid">${[age,...(x.causes||[]).map(c=>(CAUSES.includes(c)?'★ ':'')+c)].filter(Boolean).map(esc).join(' · ')}</div>`:''}
-<a class="go" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${x.mode==='virtual'?'Open the page':'Organizer’s page'}</a></article>`}).join('')||'<p class="empty-note">Nothing here yet. Ask Claude to look again.</p>';
+<a class="go" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${x.mode==='virtual'?'Open the page':'Organizer’s page'}</a></article>`}).join('')||'<p class="empty-note">Nothing here yet. Ask your AI to look again.</p>';
  drawCal();
  $('#line').innerHTML=(DATA.ahead||[]).map(x=>`<div class="step${x.key?' key':''}"><div class="d">${esc(fmt(pd(x.date),{month:'short',day:'numeric'}))}</div><div class="rail"></div><p>${esc(x.text)}</p></div>`).join('');
  $('#foot').textContent=DATA.notes||'';
@@ -374,10 +374,10 @@ const drawBudget=()=>{const B=DATA.budget;if(!B||!(B.amount>0))return;$('#budget
  $('#bBar').style.width=Math.min(100,given/B.amount*100)+'%';$('#bBar2').style.width=Math.min(100-Math.min(100,given/B.amount*100),appr/B.amount*100)+'%';
  const short=d=>fmt(pd(d),{month:'short',day:'numeric'});
  const link=x=>x.url?` <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">Open the page</a>`:'';
- $('#bSug').innerHTML=sug.length?sug.map(x=>`<li><span class="d">${esc(x.id)}</span><span>${esc(x.to)}<span class="why">${esc(x.why||'')}${x.by?' · by '+esc(short(x.by)):''}</span></span><span class="amt">${money(x.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>No suggestions waiting. Ask Claude to look over your budget.</span><span></span></li>';
+ $('#bSug').innerHTML=sug.length?sug.map(x=>`<li><span class="d">${esc(x.id)}</span><span>${esc(x.to)}<span class="why">${esc(x.why||'')}${x.by?' · by '+esc(short(x.by)):''}</span></span><span class="amt">${money(x.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>No suggestions waiting. Ask your AI to look over your budget.</span><span></span></li>';
  const w=$('#bWarn');const over=sum(sug)>left;w.hidden=!over;if(over)w.textContent='These add up to '+money(sum(sug))+', more than the '+money(left)+' left to plan, so pick the ones that matter most.';
  $('#bOk').innerHTML=ok.length?ok.map(x=>`<li><span class="d">${x.by?esc(short(x.by)):'Anytime'}</span><span>${esc(x.to)}${link(x)}</span><span class="amt">${money(x.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>Nothing approved yet.</span><span></span></li>';
- $('#bLog').innerHTML=(B.given||[]).length?[...B.given].reverse().map(g=>`<li><span class="d">${esc(short(g.date))}</span><span>${esc(g.to)}</span><span class="amt">${money(g.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>Nothing given yet this month. Tell Claude when you give.</span><span></span></li>'};
+ $('#bLog').innerHTML=(B.given||[]).length?[...B.given].reverse().map(g=>`<li><span class="d">${esc(short(g.date))}</span><span>${esc(g.to)}</span><span class="amt">${money(g.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>Nothing given yet this month. Tell your AI when you give.</span><span></span></li>'};
 drawBudget();
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;cur='All';history.replaceState(null,'','#'+mode);draw()});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.kids)kidsOnly=!kidsOnly;else if(b.dataset.cause)causeOnly=!causeOnly;else cur=b.dataset.c;draw()});

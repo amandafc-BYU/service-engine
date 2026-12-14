@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF8F5,#1E1816);--ink:light-dark(#1E1816,#F2EDE4);--soft:light-dark(#5b4d49,#c9bdb3);
+--card:light-dark(#ffffff,#2a2220);--cream:light-dark(#F2EDE4,#2f2624);--line:light-dark(#e6ddd2,#3d3230);
+--mauve:#806060;--mauveInk:light-dark(#806060,#d2b3b3);--gold:#E3B44C;--goldSoft:light-dark(#fbefd1,#4a3b1e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mauveInk)}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.05}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--mauve);color:#FAF8F5}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:stretch}
+.hero h1{font-size:clamp(36px,5.4vw,56px);letter-spacing:-.01em}
+.hero p.sub{font-size:18px;margin:12px 0 0;color:#f2e4e0}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:18px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(227,180,76,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(227,180,76,0)}100%{box-shadow:0 0 0 0 rgba(227,180,76,0)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.stat{background:rgba(255,255,255,.1);border-radius:18px;padding:16px}
+.stat b{display:block;font-size:clamp(34px,4.6vw,52px);line-height:1;font-weight:700}
+.stat span{font-size:14px;color:#f2e4e0}
+.stat.hot{background:var(--gold);color:#1E1816}.stat.hot span{color:#3b2e24}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:44px;font-weight:700;background:#FAF8F5;color:#1E1816}
+.btn.ghost{background:transparent;color:#FAF8F5;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+.today{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(18px,2.6vw,28px);display:flex;flex-direction:column;gap:14px}
+.today small{color:var(--soft);font-size:14px}
+.today h2{font-size:clamp(24px,2.8vw,32px)}
+.good{background:var(--goldSoft);border-radius:16px;padding:14px 16px}
+.good b{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.good p{margin:2px 0 0;font-size:19px;font-weight:500}
+.soon{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.soon li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+.soon .when{font-weight:700;color:var(--mauveInk);font-size:14px}
+.soon .when.now{color:#b3402f}
+
+/* filters + grid */
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}
+.head h2{font-size:clamp(28px,3.4vw,40px)}
+.head p{margin:6px 0 0;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{border:0;border-radius:999px;padding:10px 16px;min-height:44px;background:var(--cream);color:var(--ink);font-weight:500;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:opacity .4s,transform .4s}
+.card.hide{display:none}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:13px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.tag i{width:10px;height:10px;border-radius:50%}
+.status{border-radius:999px;padding:3px 10px;background:var(--cream);color:var(--soft)}
+.status.ok{background:light-dark(#efe4e4,#3a2d2d);color:var(--mauveInk)}
+.status.urgent{background:var(--gold);color:#1E1816;font-weight:700}
+.card h3{font-size:19px;line-height:1.2}
+.card .org{font-size:14px;color:var(--soft);margin-top:-6px}
+.card .row{font-size:15px}
+.card .row b{font-weight:700}
+.card a.go{margin-top:auto;font-weight:700;text-decoration:none;font-size:15px}
+.card a.go:hover{text-decoration:underline}
+.card.gap{background:transparent;border:2px dashed var(--mauve)}
+
+/* calendar */
+.cal{background:var(--cream)}
+.tabs{display:flex;gap:8px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.wd{font-size:13px;color:var(--soft);text-align:center;font-weight:500}
+.day{background:var(--card);border-radius:14px;padding:10px;min-height:118px;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;text-align:left;color:var(--ink);transition:opacity .3s}
+.day.blank{background:transparent;min-height:0}
+.day .n{font-weight:700;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.day .n i{width:9px;height:9px;border-radius:50%}
+.day p{margin:0;font-size:14px;line-height:1.3}
+.day.past{opacity:.5}
+.day.is-today{border-color:var(--gold);box-shadow:0 0 0 4px var(--goldSoft)}
+.day.empty p{visibility:hidden}
+.note{font-size:14px;color:var(--soft);margin-top:14px}
+
+/* timeline */
+.line{display:grid;gap:0}
+.step{display:grid;grid-template-columns:110px 28px minmax(0,1fr);gap:12px;align-items:start}
+.step .d{font-weight:700;text-align:right;padding-top:2px}
+.step .rail{position:relative;height:100%;min-height:64px}
+.step .rail::before{content:"";position:absolute;left:13px;top:0;bottom:0;width:2px;background:var(--line)}
+.step .rail::after{content:"";position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--mauve);border:3px solid var(--bg)}
+.step.key .rail::after{background:var(--gold)}
+.step p{margin:0 0 18px}
+.step p b{display:block}
+
+footer{font-size:14px;color:var(--soft)}
+
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){
+ .cal-grid{grid-template-columns:minmax(0,1fr)}.wd,.day.blank{display:none}
+ .day{min-height:0;flex-direction:row;align-items:baseline;gap:12px}.day .n{min-width:64px}
+ .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stat{padding:12px}
+ .step{grid-template-columns:74px 28px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.card,.day{transition:none}}
+
+.chip.sm{min-height:40px;padding:8px 14px}
+.kid{font-size:13px;color:var(--soft)}
+.empty-note{color:var(--soft);padding:12px 0}
+
+/* mode tabs */
+.modebar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.modebar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modebar .chip{font-weight:700}
+.modebar small{color:var(--soft);font-size:14px;margin-left:auto}
+.mode-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--cream);color:var(--soft)}
+.raise{font-size:14px;color:var(--soft)}
+.bar{height:6px;border-radius:99px;background:var(--cream);overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+@media(max-width:640px){.modebar small{display:none}}
+
+/* service budget */
+.budget{background:var(--bg)}
+.bnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.bnum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.bnum b{display:block;font-size:clamp(28px,4vw,40px);line-height:1.05}
+.bnum span{font-size:14px;color:var(--soft)}
+.bnum.left{background:var(--goldSoft);border-color:transparent}
+.bbar{height:10px;border-radius:99px;background:var(--cream);overflow:hidden;margin-bottom:22px;display:flex}.bbar i{display:block;height:100%;background:var(--mauve)}.bbar i.b2{background:var(--gold)}
+.bhint{margin:-4px 0 10px;font-size:14px;color:var(--soft)}.bbox h3.mt{margin-top:20px}
+.blist.sug li{grid-template-columns:28px minmax(0,1fr) auto}.blist .why{display:block;font-size:13px;color:var(--soft)}.blist a{font-weight:700;font-size:14px}
+.bcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.bbox h3{font-size:18px;margin-bottom:10px}
+.blist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.blist li{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.blist .d{font-weight:700;color:var(--mauveInk);font-size:14px}
+.blist .amt{font-weight:700}
+.bwarn{margin:10px 0 0;font-size:14px;color:#b3402f}
+.cost{font-size:12px;font-weight:700;border-radius:999px;padding:1px 8px;background:var(--goldSoft);color:var(--ink)}
+@media(max-width:640px){.bcols{grid-template-columns:minmax(0,1fr)}.bnums{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bnum{padding:12px}}
+</style>
+</head>
+<body>
+<!-- Service Engine template from the free Build With Limits skill (buildwithlimits.com/guides/service-engine).
+     Fill in ONLY the DATA block below. Leave the rest as it is. -->
+
+<nav class="modebar" aria-label="Virtual or local">
+ <div class="wrap" id="modes"></div>
+</nav>
+
+<section class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="pill"><span class="dot"></span><span id="watching"></span></div>
+   <h1 id="h1">Your Service Engine</h1>
+   <p class="sub" id="sub"></p>
+   <div class="stats">
+    <div class="stat"><b id="sTotal">0</b><span>ways to help right now</span></div>
+    <div class="stat hot"><b id="sWeek">0</b><span>deadlines in the next 7 days</span></div>
+    <div class="stat"><b id="sFree">0</b><span>cost nothing but time</span></div>
+   </div>
+   <div class="actions">
+    <a class="btn" href="#list" style="text-decoration:none;display:inline-flex;align-items:center">See every way to help</a>
+    <a class="btn ghost" href="#calendar" style="text-decoration:none;display:inline-flex;align-items:center">Daily calendar</a>
+   </div>
+  </div>
+  <aside class="today" aria-label="Today">
+   <small id="tDate"></small>
+   <h2>Today's good thing</h2>
+   <div class="good"><b id="tFrom">From your calendar</b><p id="tGood"></p></div>
+   <div>
+    <small>Closing soon</small>
+    <ul class="soon" id="soon"></ul>
+   </div>
+  </aside>
+ </div>
+</section>
+
+<section class="band budget" id="budget" hidden>
+ <div class="wrap">
+  <div class="head"><div><h2 id="bTitle">Your service budget</h2><p>Your AI looks over your budget and suggests where it can do the most good for the causes you care about. Nothing counts and nothing is given until you say yes, and you give on each organizer&rsquo;s own page.</p></div></div>
+  <div class="bnums">
+   <div class="bnum"><b id="bAmt">$0</b><span>this month</span></div>
+   <div class="bnum"><b id="bGiven">$0</b><span>given</span></div>
+   <div class="bnum"><b id="bAppr">$0</b><span>approved, not given yet</span></div>
+   <div class="bnum left"><b id="bLeft">$0</b><span>left to plan</span></div>
+  </div>
+  <div class="bbar"><i id="bBar" style="width:0%"></i><i id="bBar2" class="b2" style="width:0%"></i></div>
+  <div class="bcols">
+   <div class="bbox"><h3>Your AI suggests</h3><p class="bhint">Reply with the numbers you approve, like &ldquo;yes to 1 and 3&rdquo;.</p><ul class="blist sug" id="bSug"></ul><p class="bwarn" id="bWarn" hidden></p></div>
+   <div class="bbox"><h3>Approved, ready to give</h3><ul class="blist" id="bOk"></ul><h3 class="mt">Given so far</h3><ul class="blist" id="bLog"></ul></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="list">
+ <div class="wrap">
+  <div class="head">
+   <div><h2 id="listH">Ways to help</h2><p id="listP"></p></div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by kind"></div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band cal" id="calendar">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>A good thing every day</h2><p id="calP"></p></div>
+   <div class="tabs" id="tabs" role="group" aria-label="Month"></div>
+  </div>
+  <div class="cal-grid" id="cal"></div>
+ </div>
+</section>
+
+<section class="band" id="ahead">
+ <div class="wrap">
+  <div class="head"><div><h2>Coming up</h2><p>Dates your Service Engine keeps an eye on.</p></div></div>
+  <div class="line" id="line"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap" id="foot"></div>
+</footer>
+
+<script>
+// ============ FILL IN THIS BLOCK ONLY ============
+const DATA = {
+  place: "Your town",                // city or area, as the person said it
+  checked: "2026-01-01",             // the day you searched, YYYY-MM-DD
+  window: "from now through March",  // the time window the person asked for, in words
+  last: "2026-03-31",                // the last day of that window, YYYY-MM-DD
+  youngest: null,                    // age of the youngest child who will actually help, or null for adults only
+  // mode: "virtual" (can be done from home: online wish lists, GoFundMe campaigns near the person, letters, micro-volunteering)
+  //       or "local" (go somewhere in person: drop-offs, shifts, events).
+  // kind: one of the keys in KINDS below.
+  // status: "confirmed" (the organizer's page shows it running this season, with or without an end date), "ongoing" (a year-round program),
+  //         or "watching" (couldn't confirm yet; say why in details).
+  // end: last day to act, YYYY-MM-DD, only when the organizer's page says it.
+  // free: true when it costs only time or things you already have at home.
+  // minAge: youngest age the page allows; 0 for drop-offs, wish lists and at-home acts a child can join in;
+  //         null when the page doesn't say.
+  // raised / goal: for GoFundMe or any page with a fundraising progress bar, the numbers shown on that page.
+  items: [
+    {mode:"local", name:"Example drive", org:"Example organizer", kind:"Food", when:"Through Dec 31", end:"2026-12-31",
+     where:"Downtown", details:"What to bring or do, in one or two plain sentences.", url:"https://example.org",
+     status:"confirmed", free:false, minAge:0}
+  ],
+  // dates worth watching after the next few weeks; key:true for the big ones
+  ahead: [ {date:"2027-01-18", text:"MLK Day of Service", key:true} ],
+  // one virtual and one local idea for every day in the window, keyed by date.
+  // linked: "virtual", "local" or "both" when that day's idea ties to a dated item above.
+  // cost: dollars, only on the day the person plans to give a gift they approved from the budget (the Budget skill adds it; leave it out otherwise).
+  days: { "2026-01-01": {virtual:"Write a thank-you note to a teacher or coach", local:"Take cookies to a fire station"},
+          "2026-01-02": {virtual:"Give $5 to the food bank's online drive", cost:5, local:"Drop off canned food at the pantry", linked:"both"} },
+  // the causes the person cares most about, in their words; items list the causes they serve in causes:[...]
+  causes: ["women and children", "veterans"],
+  // the person's monthly service budget, or null if they didn't set one. month: YYYY-MM it applies to.
+  // suggested: your ideas for spending it. status "suggested" until the person says yes, then "approved";
+  //            "skipped" if they said no; "given" once they say they gave it. Never mark one approved without their yes,
+  //            and never delete one: its status is the record.
+  // given: only what the person told you they actually gave, newest last. date = the day they gave it; id = the suggestion it came from, if any.
+  budget: { month:"2026-01", amount:30,
+    suggested:[ {id:1, to:"Example shelter wish list", amount:10, why:"Serves women and children; closes Jan 15", cause:"women and children",
+                 by:"2026-01-15", url:"https://example.org", status:"suggested"} ],
+    given:[ {date:"2026-01-01", to:"Example food bank", amount:8} ] },
+  // what you looked for and couldn't confirm, pages that wouldn't load, and that nothing here signs anyone up
+  notes: "Researched from each organizer's own page. Nothing here signs you up for anything."
+};
+// ============ END OF BLOCK ============
+
+{
+const KINDS={Neighbors:'#C98B8B','Wish lists':'#D9A441',Classrooms:'#6F8A9C','From home':'#8A6F8C',Food:'#A9876B',Toys:'#E3B44C',Coats:'#806060',Hospital:'#B5737B',Blood:'#9E3B3B','Hands-on':'#5E4848',Giving:'#C7A15A','Faith & community':'#B8925A',Animals:'#7E8C6A',Seniors:'#9A7FA0',Schools:'#5F7F91'};
+const MODES={virtual:{label:'Virtual',hint:'From home, any day',sub:'ways to help from home'},local:{label:'Local',hint:'Go out together',sub:'drives, drop-offs and volunteer shifts'}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const DAY=86400000;
+const fmt=(d,o)=>d.toLocaleDateString(undefined,o);
+const ALL=DATA.items||[];
+const D=DATA.days||{};
+const CAUSES=(DATA.causes||[]).filter(Boolean);const fits=x=>CAUSES.length&&(x.causes||[]).some(c=>CAUSES.includes(c));
+const causeLine=CAUSES.length?' Your causes come first: '+CAUSES.join(', ')+'.':'';
+let causeOnly=false;
+const kidOk=x=>DATA.youngest==null||(typeof x.minAge==='number'&&x.minAge<=DATA.youngest);
+const money=n=>{n=Number(n);return '$'+(n%1?n.toFixed(2):n.toLocaleString())};
+let mode=(location.hash.match(/local|virtual/)||[ALL.some(x=>x.mode==='virtual')?'virtual':'local'])[0];
+let cur='All',kidsOnly=false;
+
+const drawModes=()=>{$('#modes').innerHTML=Object.keys(MODES).map(m=>{const n=ALL.filter(x=>x.mode===m&&x.status!=='watching'&&(!x.end||pd(x.end)>=today)).length;return `<button class="chip" type="button" data-m="${m}" aria-pressed="${m===mode}">${MODES[m].label} · ${n}</button>`}).join('')+`<small>${esc(MODES[mode].hint)}</small>`};
+const dayText=(d)=>{const e=D[key(d)];return e?e[mode]||'':''};
+
+const draw=()=>{
+ const O=ALL.filter(x=>x.mode===mode);
+ const live=O.filter(x=>x.status!=='watching'&&(!x.end||pd(x.end)>=today));
+ const week=O.filter(x=>x.end&&pd(x.end)>=today&&(pd(x.end)-today)/DAY<=7);
+ $('#sTotal').textContent=live.length;$('#sWeek').textContent=week.length;$('#sFree').textContent=live.filter(x=>x.free).length;
+ $('#sWeek').nextElementSibling.textContent=week.length?'deadlines in the next 7 days':'deadlines this week, so no rush';
+ $('#watching').textContent='Checked '+ALL.length+' pages · '+fmt(pd(DATA.checked),{weekday:'long',month:'short',day:'numeric'});
+ $('#sub').textContent=mode==='virtual'
+  ?'Ways to help people near '+DATA.place+' from home, '+DATA.window+', plus one small good thing for every day.'+causeLine
+  :'Drives, drop-offs and volunteer shifts near '+DATA.place+', '+DATA.window+', for when you can get out together.'+causeLine;
+ $('#tDate').textContent=fmt(today,{weekday:'long',month:'long',day:'numeric'});
+ $('#tFrom').textContent=MODES[mode].label+' idea for today';
+ const firstKey=Object.keys(D).sort()[0];
+ const ended=DATA.last&&today>pd(DATA.last);
+ $('#tGood').textContent=ended?'This calendar has ended. Ask your AI to update your Service Engine.':(dayText(today)||(today<pd(firstKey||key(today))&&D[firstKey]&&D[firstKey][mode])||'Ask your AI to update your Service Engine');
+ const soon=O.filter(x=>x.end&&pd(x.end)>=today).sort((a,b)=>pd(a.end)-pd(b.end)).slice(0,4);const unc=x=>x.status==='watching'?' (not confirmed yet)':'';
+ $('#soon').innerHTML=soon.length?soon.map(x=>{const n=Math.round((pd(x.end)-today)/DAY);const w=n===0?'Today':n===1?'Tomorrow':fmt(pd(x.end),{month:'short',day:'numeric'});return `<li><span class="when${n===0?' now':''}">${esc(w)}</span><span>${esc(x.name+unc(x))}</span></li>`}).join(''):'<li><span class="when">Open</span><span>Nothing closing soon. Everything here is open for now.</span></li>';
+ $('#listH').textContent=mode==='virtual'?'Ways to help from home':'Ways to help near you';
+ $('#listP').textContent=mode==='virtual'
+  ?'Every card links to the page where you can give or help. Read a fundraiser before you give: who is organizing it, who the money goes to, and recent updates.'
+  :'Each card links to the organizer’s own page. Check it before you go, because dates can move.';
+ $('#calP').textContent=mode==='virtual'?'One small thing you can do from home each day. Gold days line up with a real deadline on this page.':'One thing to do out and about each day. Gold days line up with a real drive or deadline on this page.';
+ // chips
+ const used=[...new Set(O.map(x=>x.kind))].filter(k=>KINDS[k]);
+ if(cur!=='All'&&!used.includes(cur))cur='All';
+ $('#chips').innerHTML=['All',...used].map(c=>`<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${c==='All'?'':`<i style="background:${KINDS[c]}"></i>`}${esc(c)}</button>`).join('')
+  +(CAUSES.length&&O.some(fits)?`<button class="chip sm" type="button" data-cause="1" aria-pressed="${causeOnly}">Our causes</button>`:'')
+  +(DATA.youngest!=null?`<button class="chip sm" type="button" data-kids="1" aria-pressed="${kidsOnly}">Fits our kids</button>`:'');
+ // cards
+ const stTxt=x=>{if(x.status==='watching')return['Still watching',''];if(x.end){const n=Math.round((pd(x.end)-today)/DAY);if(n>=0&&n<=7)return[n===0?'Last day':n===1?'1 day left':n+' days left','urgent'];if(n<0)return['Ended','']}return x.status==='confirmed'?['Dates confirmed','ok']:['Ongoing','']};
+ const w=x=>{if(x.status==='watching')return 3e15;const e=x.end&&pd(x.end)>=today?+pd(x.end):1e15;if(x.end&&(e-today)/DAY<=7)return e;return (fits(x)?0:1e15)+e};
+ const shown=[...O].sort((a,b)=>w(a)-w(b)).filter(x=>(cur==='All'||x.kind===cur)&&(!kidsOnly||kidOk(x))&&(!causeOnly||fits(x)));
+ $('#grid').innerHTML=shown.map(x=>{const[s,k]=stTxt(x);const col=KINDS[x.kind]||'#806060';
+  const age=x.minAge===0?'All ages':typeof x.minAge==='number'?'Ages '+x.minAge+'+':'';
+  const fund=(x.raised!=null&&x.goal)?`<div class="raise">${money(x.raised)} raised of ${money(x.goal)}</div><div class="bar"><i style="width:${Math.min(100,Math.round(x.raised/x.goal*100))}%"></i></div>`:'';
+  return `<article class="card${x.status==='watching'?' gap':''}">
+<div class="top"><span class="tag"><i style="background:${col}"></i>${esc(x.kind)}</span><span class="status ${k}">${esc(s)}</span></div>
+<h3>${esc(x.name)}</h3><div class="org">${esc(x.org)}</div>
+<div class="row"><b>When:</b> ${esc(x.when)}</div><div class="row"><b>${x.mode==='virtual'?'For':'Where'}:</b> ${esc(x.where)}</div><div class="row">${esc(x.details)}</div>${fund}
+${(age||(x.causes||[]).length)?`<div class="kid">${[age,...(x.causes||[]).map(c=>(CAUSES.includes(c)?'★ ':'')+c)].filter(Boolean).map(esc).join(' · ')}</div>`:''}
+<a class="go" href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">${x.mode==='virtual'?'Open the page':'Organizer’s page'}</a></article>`}).join('')||'<p class="empty-note">Nothing here yet. Ask your AI to look again.</p>';
+ drawCal();
+ $('#line').innerHTML=(DATA.ahead||[]).map(x=>`<div class="step${x.key?' key':''}"><div class="d">${esc(fmt(pd(x.date),{month:'short',day:'numeric'}))}</div><div class="rail"></div><p>${esc(x.text)}</p></div>`).join('');
+ $('#foot').textContent=DATA.notes||'';
+ drawModes();
+};
+
+// calendar: every month that has days in DATA.days
+const months=[...new Set(Object.keys(D).map(k=>k.slice(0,7)))].sort();
+let mi=Math.max(0,months.indexOf(key(today).slice(0,7)));
+const drawCal=()=>{
+ $('#tabs').innerHTML=months.map((m,i)=>`<button class="chip" type="button" data-m="${i}" aria-pressed="${i===mi}">${esc(fmt(pd(m+'-01'),{month:'long'}))}</button>`).join('');
+ if(!months.length){$('#cal').innerHTML='';return}
+ const[y,m]=months[mi].split('-').map(Number);const first=new Date(y,m-1,1).getDay();const n=new Date(y,m,0).getDate();
+ let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(w=>`<div class="wd">${w}</div>`).join('');
+ for(let i=0;i<first;i++)h+='<div class="day blank"></div>';
+ for(let i=1;i<=n;i++){const d=new Date(y,m-1,i);const e=D[key(d)];const cls=['day'];if(d<today)cls.push('past');if(+d===+today)cls.push('is-today');
+  const g=e&&(e.linked===mode||e.linked==='both');
+  h+=`<div class="${cls.join(' ')}"><div class="n">${esc(fmt(d,{month:'short',day:'numeric'}))}${g?'<i style="background:#E3B44C"></i>':''}</div><p>${esc(e?e[mode]||'':'')}${mode==='virtual'&&e&&e.cost>0?` <span class="cost">${money(e.cost)}</span>`:''}</p></div>`}
+ $('#cal').innerHTML=h};
+
+
+// service budget
+const drawBudget=()=>{const B=DATA.budget;if(!B||!(B.amount>0))return;$('#budget').hidden=false;
+ const mo=pd(B.month+'-01');$('#bTitle').textContent='Your service budget for '+fmt(mo,{month:'long'});
+ const sum=a=>a.reduce((t,g)=>t+(+g.amount||0),0);
+ const S=B.suggested||[];const sug=S.filter(x=>x.status==='suggested');const ok=S.filter(x=>x.status==='approved');
+ const given=sum(B.given||[]);const appr=sum(ok);const left=Math.max(0,B.amount-given-appr);
+ $('#bAmt').textContent=money(B.amount);$('#bGiven').textContent=money(given);$('#bAppr').textContent=money(appr);$('#bLeft').textContent=money(left);
+ $('#bBar').style.width=Math.min(100,given/B.amount*100)+'%';$('#bBar2').style.width=Math.min(100-Math.min(100,given/B.amount*100),appr/B.amount*100)+'%';
+ const short=d=>fmt(pd(d),{month:'short',day:'numeric'});
+ const link=x=>x.url?` <a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener">Open the page</a>`:'';
+ $('#bSug').innerHTML=sug.length?sug.map(x=>`<li><span class="d">${esc(x.id)}</span><span>${esc(x.to)}<span class="why">${esc(x.why||'')}${x.by?' · by '+esc(short(x.by)):''}</span></span><span class="amt">${money(x.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>No suggestions waiting. Ask your AI to look over your budget.</span><span></span></li>';
+ const w=$('#bWarn');const over=sum(sug)>left;w.hidden=!over;if(over)w.textContent='These add up to '+money(sum(sug))+', more than the '+money(left)+' left to plan, so pick the ones that matter most.';
+ $('#bOk').innerHTML=ok.length?ok.map(x=>`<li><span class="d">${x.by?esc(short(x.by)):'Anytime'}</span><span>${esc(x.to)}${link(x)}</span><span class="amt">${money(x.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>Nothing approved yet.</span><span></span></li>';
+ $('#bLog').innerHTML=(B.given||[]).length?[...B.given].reverse().map(g=>`<li><span class="d">${esc(short(g.date))}</span><span>${esc(g.to)}</span><span class="amt">${money(g.amount)}</span></li>`).join(''):'<li><span class="d"></span><span>Nothing given yet this month. Tell your AI when you give.</span><span></span></li>'};
+drawBudget();
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;cur='All';history.replaceState(null,'','#'+mode);draw()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.kids)kidsOnly=!kidsOnly;else if(b.dataset.cause)causeOnly=!causeOnly;else cur=b.dataset.c;draw()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mi=+b.dataset.m;drawCal()});
+draw();
+}
+</script>
+</body>
+</html>

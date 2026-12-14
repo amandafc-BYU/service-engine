@@ -1,0 +1,13 @@
+The Service Engine, for ChatGPT, Gemini, Grok and other AIs (version 1.3.0)
+Free from Build With Limits. Step-by-step for each app: https://buildwithlimits.com/guides/service-engine#choose-your-app
+
+What's in this folder:
+- instructions.txt: paste this into your AI's instructions box (a ChatGPT or Grok Project, or a Gemini Gem).
+- service-engine-guide.md: add this as a file. It's the whole Service Engine: Setup, Scout, Budget and where to look.
+- dashboard-template.html: add this as a file too. Your AI fills it in to make your dashboard.
+
+No instructions box in your app? Start a new chat, attach both files, and paste instructions.txt as your first message.
+
+Turn on web search, then say "Build me a Service Engine for" and your town.
+
+It never signs you up, gives money or contacts anyone. It finds, checks and suggests, and you decide.

@@ -1,6 +1,6 @@
 ---
 name: service-engine-budget
-description: The giving-advisor part of the Service Engine. Looks over the person's monthly service budget, suggests 2 to 4 specific gifts for the causes they care about most, and counts a gift only after they approve it. They give on the organizer's own page; Claude never pays. Use when someone sets or changes a service or giving budget, asks where to give or how much is left, approves or turns down a suggestion ("yes to 1 and 3"), tells you what they gave, a new month starts, or the Scout skill has just built or updated a Service Engine for someone with a budget.
+description: The giving-advisor part of the Service Engine. Looks over the person's monthly service budget, suggests 2 to 4 specific gifts for the causes they care about most, and counts a gift only after they approve it. They give on the organizer's own page; you never pay for them. Use when someone sets or changes a service or giving budget, asks where to give or how much is left, approves or turns down a suggestion ("yes to 1 and 3"), tells you what they gave, a new month starts, or the Scout skill has just built or updated a Service Engine for someone with a budget.
 ---
 
 # Service Engine: Budget
