@@ -70,7 +70,7 @@ Copy [`service-engine-prompt.txt`](service-engine-prompt.txt), fill in the brack
 
 ## Use it
 
-Start a chat and say "Build me a Service Engine for" and your town. Later, say "update my Service Engine" or "help with my service budget".
+Start a chat and say "Build me a Service Engine for" and your town. At the end, say yes to the weekly check, and Claude rechecks everything each week and shows you only what's new. If your Claude app can't run tasks on a schedule, set a weekly reminder and say "update my Service Engine" in the same chat. For your budget, say "help with my service budget".
 
 ## What it never does
 

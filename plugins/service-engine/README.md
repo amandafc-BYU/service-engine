@@ -10,8 +10,8 @@ A free set of Claude skills by Amanda Filomena (Build With Limits) that finds re
 
 ## Use it
 
-Start a chat and say "Build me a Service Engine for" and your town. Later, say "update my Service Engine" or "help with my service budget".
+Start a chat and say "Build me a Service Engine for" and your town. Afterwards Claude offers a weekly check: if your Claude app can run tasks on a schedule, it sets one up to recheck everything and show you only what's new; if not, set a weekly reminder and say "update my Service Engine". Say "help with my service budget" any time.
 
 ## Data
 
-The skills search the public web and open organizers' pages. They never sign you up, give money, or contact anyone for you, and they ask only for a town or ZIP code.
+The skills search the public web and open organizers' pages. They never sign you up, give money, or contact anyone for you, including on a weekly check, and they ask only for a town or ZIP code.
