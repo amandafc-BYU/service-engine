@@ -266,8 +266,9 @@ const DATA = {
   causes: ["women and children", "veterans"],
   // the person's monthly service budget, or null if they didn't set one. month: YYYY-MM it applies to.
   // suggested: your ideas for spending it. status "suggested" until the person says yes, then "approved";
-  //            "skipped" if they said no. Never mark one approved without their yes.
-  // given: only what the person told you they actually gave, newest last.
+  //            "skipped" if they said no; "given" once they say they gave it. Never mark one approved without their yes,
+  //            and never delete one: its status is the record.
+  // given: only what the person told you they actually gave, newest last. date = the day they gave it; id = the suggestion it came from, if any.
   budget: { month:"2026-01", amount:30,
     suggested:[ {id:1, to:"Example shelter wish list", amount:10, why:"Serves women and children; closes Jan 15", cause:"women and children",
                  by:"2026-01-15", url:"https://example.org", status:"suggested"} ],

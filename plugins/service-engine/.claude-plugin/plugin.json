@@ -1,7 +1,7 @@
 {
   "name": "service-engine",
   "displayName": "Service Engine",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Have Claude find real ways to help people near you, starting with the causes you care about most. Three skills: Setup asks a few questions, Scout finds and checks local and at-home opportunities and builds a dashboard with a daily calendar, and Budget suggests where your monthly giving could go and waits for your yes.",
   "author": {
     "name": "Amanda Filomena, Build With Limits",

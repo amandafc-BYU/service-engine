@@ -1,6 +1,6 @@
 ---
 name: service-engine-budget
-description: The giving-advisor part of the Service Engine. Looks over the person's monthly service budget, suggests 2 to 4 specific gifts for the causes they care about most, and counts a gift only after they approve it. They give on the organizer's own page; Claude never pays. Use when someone sets or changes a service or giving budget, asks where to give or how much is left, approves or turns down a suggestion ("yes to 1 and 3"), tells you what they gave, or a new month starts.
+description: The giving-advisor part of the Service Engine. Looks over the person's monthly service budget, suggests 2 to 4 specific gifts for the causes they care about most, and counts a gift only after they approve it. They give on the organizer's own page; Claude never pays. Use when someone sets or changes a service or giving budget, asks where to give or how much is left, approves or turns down a suggestion ("yes to 1 and 3"), tells you what they gave, a new month starts, or the Scout skill has just built or updated a Service Engine for someone with a budget.
 ---
 
 # Service Engine: Budget
@@ -18,14 +18,16 @@ budget: { month: "2027-01", amount: 30,
   suggested: [ { id: 1, to: "Example shelter wish list", amount: 10,
                  why: "Your top cause; closes Jan 15", cause: "women and children",
                  by: "2027-01-15", url: "https://example.org", status: "suggested" } ],
-  given: [ { date: "2027-01-04", to: "Example food bank", amount: 8 } ] }
+  given: [ { date: "2027-01-04", to: "Example food bank", amount: 8, id: 2 } ] }
 ```
 
-- `status` is `suggested` until they say yes, then `approved`; `skipped` if they say no. Never mark one approved without their yes.
-- `given` holds only what they told you they actually gave, newest last.
-- **What's left** = amount minus given minus approved. A suggestion they haven't answered doesn't count against it.
+- `status` is `suggested` until they say yes, then `approved`; `skipped` if they say no; `given` once they tell you they gave it. Never mark one approved without their yes. Never delete a suggestion: its status is the record of what they decided.
+- `given` holds only what they told you they actually gave, newest last. `date` is the day they gave it, not the day it was planned. When it came from a suggestion, `id` is that suggestion's id.
+- **What's left** = amount minus everything in `given` minus suggestions still `approved`. A suggestion they haven't answered doesn't count against it, and one marked `given` counts once, through `given`.
 
 ## 1. Suggest
+
+Suggest when they ask, and once on their own right after the Scout skill builds or updates the dashboard, since setting a budget was their ask. Put them at the end of that same message, under a line like "For your $30 this month, here's where I'd start:". Nothing counts until they say yes. Don't suggest again in the same chat until they answer, a new month starts, or they ask.
 
 Suggestions are for this month only, so every `by` date falls in it. Look at what's left, their causes, and the listings checked this session (from the **service-engine-scout** skill or the dashboard). Suggest 2 to 4 specific uses that fit within what's left:
 
@@ -50,8 +52,10 @@ Set each approved gift's `by` to the day they plan to give it (if they didn't sa
 
 ("I did the wish list, it was $12.")
 
-- Add it to `given` with today's date and the amount they said. Ask if they didn't say one.
-- Remove it from `suggested` if it was there. On its calendar day, take off the `cost` and change the virtual idea to say it's done, like "Gave $10 to the VA food pantry".
+- Add it to `given` with the day they gave it (today unless they said otherwise, like "yesterday"), the amount they said, and the suggestion's `id` if it was one. Ask if they didn't say an amount.
+- If it was a suggestion, set its `status` to `given` and leave it in the list. Don't remove it.
+- On the calendar: if it was planned for a day, take the gift and its `cost` off that day and put back a free virtual idea there. On the day they gave it, if that day is in the window, make the virtual idea say it's done, like "Gave $10 to the VA food pantry", with no `cost`. If it's the same day, just change that day's idea.
+- A gift they gave that wasn't a suggestion still goes in `given` and counts against the budget. Don't add it to `suggested`.
 - Tell them in a line what's left. If there's room, offer new suggestions.
 - If they're over budget, plan only free ideas for the rest of the month and say so kindly. Never push them to give more.
 
@@ -65,7 +69,7 @@ If there's a dashboard, rebuild it with the new `budget` and `days` and change n
 
 ## Things to avoid
 
-- Don't count a suggestion as planned before they say yes.
+- Don't count a suggestion as planned before they say yes, and don't count a given gift twice (once in `given` and again as `approved`).
 - Don't make the budget feel like a bill. Free ideas count, and it's fine to give less than planned.
 - Don't comment on how much they give or compare it to anyone else.
 - No amounts or deadlines from memory or a past year: only what the page shows today.

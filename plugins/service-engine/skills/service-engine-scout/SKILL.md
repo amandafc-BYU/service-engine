@@ -64,6 +64,7 @@ Tricky cases:
 - **Two different dates on one page**: go by the main text, and mark it watching if the difference decides whether it's still open.
 - **A finder or calendar page that won't load** (many blood-drive and volunteer finders only load in a full browser): list the local chapter or center as ongoing, with the finder as the link, and say "search your ZIP on this page for dates."
 - **A program whose holiday part has ended**: list the year-round part only if it's open now, and say the holiday part closed.
+- **A program that's paused** ("donations paused", "not taking volunteers until January", "closed for the holidays"): if the page gives a date it starts again and that date is in the window, list it as watching, with the restart date in `when` and `details` ("Paused until Jan 5"). Otherwise leave it out and say so in the notes. Never put a pause date in `end`: `end` only ever means the last day you can still help.
 
 ### GoFundMe and other fundraisers
 
@@ -71,7 +72,7 @@ These are real people in hard moments, so be careful and kind:
 
 - Only list a campaign you opened on GoFundMe itself (`gofundme.com/f/...`). Never list one from a social post or another site alone.
 - Keep it only if the person being helped is in or near the person's area (by the organizer's city, or by the story and a local news report), it was started in about the last 3 months, and it is still taking donations (skip "Donations paused" or closed ones). The date shown next to the organizer's name is the start date. If a page shows no date at all, leave it out.
-- Search engines tend to show older, popular campaigns first, so many pages won't qualify. Open up to about 15. If none qualify, that's a normal result: add one card in the Virtual tab linking to GoFundMe's page for the city if it loaded, or else to https://www.gofundme.com/c/safety/safely-use-gofundme, marked ongoing, and say in the notes that no recent local campaign could be confirmed.
+- Search engines tend to show older, popular campaigns first, so many pages won't qualify. Open up to about 15 campaign pages. Every page you try counts toward the 15, including ones that won't load (don't retry those, and don't list them). In the notes, say how many you opened, how many didn't load, and why the rest didn't qualify. If none qualify, that's a normal result: add one card in the Virtual tab linking to GoFundMe's page for the city if it loaded, or else to https://www.gofundme.com/c/safety/safely-use-gofundme, marked ongoing, and say in the notes that no recent local campaign could be confirmed.
 - Prefer campaigns where the page says how the organizer knows the person being helped and how the money will be used, where friends and family are giving, and where local news has covered the story. If the page shows "Donation protected", you can say so.
 - Leave out anything that looks copied, is vague about who gets the money, or is far from the area.
 - On the card, give only what the page shows publicly: the campaign title, the organizer's city, what the money is for in one plain sentence, and the amount raised and the goal. Don't add personal details about the family from other sources.
@@ -86,6 +87,7 @@ Leave out anything that has already ended, anything you only saw in a search sni
 For every day in the window (up to 3 months), write two short ideas: one **virtual** and one **local**. A child should be able to understand each one ("Write a card for a kid in the hospital", "Take cookies to a fire station").
 
 - On days that line up with a real deadline or event you confirmed, use it ("Last day for the giving tree") and set `linked` to "virtual", "local" or "both" for the idea that ties to it.
+- `linked` is only for a listing on this page that you opened and confirmed. A nationwide day of service from `where-to-look.md` (like MLK Day of Service) can shape that day's ideas and go in `ahead`, but leave `linked` off unless you also confirmed a local event for that day on its own page and listed it. Then link only the idea that ties to that event.
 - Most virtual days should be free, because free acts count as service too: call a loved one, check on a neighbor or a friend having a hard month, send a thank-you text, write a card, leave a kind review, share a local drive. Point to a listing from the Virtual tab when one fits.
 - Leave gifts with a dollar amount off the calendar. The **service-engine-budget** skill adds a gift, with its `cost`, only once the person approves it. With no budget, an occasional small gift idea without a cost is fine, or none if they asked for free ideas only.
 - Lean the ideas toward their causes when you can (a card for a veteran, a wish-list item for a women's shelter).
@@ -97,9 +99,9 @@ For every day in the window (up to 3 months), write two short ideas: one **virtu
 If you can make a page or artifact, read `assets/dashboard-template.html` and build from it. Change **only** the `DATA` block near the bottom; the page draws itself from that data. Fill in:
 
 - `place`, `checked` (today), `window`, `last` (the last day of the window), `youngest` (the youngest helper's age, or null)
-- `items`: one entry per listing. Set `mode` to "virtual" or "local", and `kind` to one of: Neighbors (GoFundMe and other people in need), Wish lists, Classrooms, From home, Food, Toys, Coats, Hospital, Blood, Hands-on, Giving, Faith & community, Animals, Seniors, Schools. Give each one `name`, `org`, `when` (in words), `where` (on Virtual cards this reads as who it's for, like "For Boise families"), `details` (one or two sentences), `status` and `free`. Use the listing's own page as `url`. Set `end` only when the page gives a last day. Set `minAge` to the youngest age the page allows; to 0 for drop-offs, wish lists and at-home acts a child can join in; or null when the page doesn't say. For GoFundMe or any other page with a fundraising progress bar, add `raised` and `goal` from the page. Give each item `causes: [...]` from step 2.
+- `items`: one entry per listing. Set `mode` to "virtual" or "local", and `kind` to one of: Neighbors (GoFundMe and other people in need), Wish lists, Classrooms, From home, Food, Toys, Coats, Hospital, Blood, Hands-on, Giving, Faith & community, Animals, Seniors, Schools. Give each one `name`, `org`, `when` (in words), `where` (on Virtual cards this reads as who it's for, like "For Boise families"), `details` (one or two sentences), `status` and `free`. Use the listing's own page as `url`. Set `end` only when the page gives a last day to help or give this season (never the day something paused or a past date). Set `minAge` to the youngest age the page allows; to 0 for drop-offs, wish lists and at-home acts a child can join in; or null when the page doesn't say. For GoFundMe or any other page with a fundraising progress bar, add `raised` and `goal` from the page. Give each item `causes: [...]` from step 2.
 - `causes`: the causes from the profile, in their words, or `[]`. The page puts listings for their causes first (after anything closing within a week) and adds an "Our causes" filter.
-- `ahead`: up to 6 dates worth knowing after the next few weeks: confirmed deadlines and events, or the dated days of service in `where-to-look.md` that fall in the window. Fewer is fine.
+- `ahead`: up to 6 dates worth knowing after the next few weeks: confirmed deadlines and events, or the dated days of service in `where-to-look.md` that fall in the window. Work out a day of service's date for this year (MLK Day is the third Monday in January) and don't present it as a local event unless you confirmed one. Fewer is fine.
 - `days`: from step 3, keyed by `YYYY-MM-DD`, each with `virtual` and `local`
 - `budget`: if the profile has one, `{month: "YYYY-MM", amount, suggested: [], given: []}` for the current month; otherwise `null` (the budget section then stays hidden). Keep any `suggested` and `given` entries from an earlier version of the page.
 - `notes`: when and how you researched, what you couldn't confirm, a reminder to read any fundraiser before giving, and that nothing here signs anyone up
@@ -117,7 +119,7 @@ After the dashboard, send a short message:
 - A reminder to check each page before going or giving, since dates and campaigns change
 - An offer of a weekly check: "Want me to check every week and show you only what's new?" (see **Weekly check** below).
 
-If they have a budget, go straight on to the **service-engine-budget** skill to suggest gifts from what you just checked. If that skill isn't available, suggest 2 to 4 specific gifts for their causes as a numbered list and ask which they approve.
+If they have a budget, go straight on to the **service-engine-budget** skill and add its suggestions at the end of this same message, from what you just checked. This is expected, because they set a budget; nothing counts until they say yes. If that skill isn't available, suggest 2 to 4 specific gifts for their causes as a numbered list and ask which they approve.
 
 ## Updating the Service Engine
 
