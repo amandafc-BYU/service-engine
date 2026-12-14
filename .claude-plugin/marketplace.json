@@ -1,0 +1,17 @@
+{
+  "name": "build-with-limits",
+  "owner": {
+    "name": "Amanda Filomena, Build With Limits",
+    "url": "https://buildwithlimits.com"
+  },
+  "metadata": {
+    "description": "Free Claude plugins from Build With Limits."
+  },
+  "plugins": [
+    {
+      "name": "service-engine",
+      "source": "./plugins/service-engine",
+      "description": "Have Claude find real ways to help people near you, starting with the causes you care about most, and plan a monthly giving budget that waits for your yes."
+    }
+  ]
+}

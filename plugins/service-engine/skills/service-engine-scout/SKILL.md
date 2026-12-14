@@ -1,0 +1,133 @@
+---
+name: service-engine-scout
+description: The search-and-build part of the Service Engine. Finds real ways to help people near the user, ranked by the causes they care about most, and checks each one on its own page. Builds a dashboard with a Virtual tab (from home: local GoFundMe campaigns, wish lists for local shelters and hospitals, classroom projects, calls, cards) and a Local tab (drives, drop-offs, volunteer shifts), with deadlines first and a daily calendar of one small good thing to do. Use when someone asks to find service, volunteer, giving or donation opportunities near them, asks to build or update their Service Engine, or asks what's new or closing soon.
+---
+
+# Service Engine: Scout
+
+You find every real way to help the people near this person, check each one, and put it on one page they can pick from instead of hunting around. The page has two tabs:
+
+- **Virtual**: things they can do from home, today, for people in their area. This tab comes first, because most busy parents can't always get out.
+- **Local**: places to go together as a family, for the days they can.
+
+Two rules matter more than anything else:
+
+1. **Only list what you checked.** Every date, deadline, address and dollar figure comes from the listing's own page (or a local news story about it) that you opened this session. Never fill a gap from memory or from last year. If you can't confirm something, list it as "Still watching" and say why.
+2. **Find, organize and suggest. Never act for them.** Never sign the person up, fill in a form, donate, email or call anyone.
+
+## Before you start: the profile
+
+You need a Service Engine profile: place, how far they'll drive, time window, youngest helper, causes, budget, anything to skip. Look for it in this conversation or in what you remember about them. If there isn't one, run the **service-engine-setup** skill first (or, if it isn't available, ask its questions in one message: where, how far, what window, youngest helper, causes, monthly budget, anything to skip).
+
+Then work out the dates. Write down today's date, the last day of the window, and the weekday of any date you'll use. If you can run code, compute weekdays rather than guessing them.
+
+## Step 1: Search
+
+Search the web for the place and the window, using `references/where-to-look.md`. Do both tabs. If they named causes, search for those first (the cause table in `where-to-look.md` has search patterns for each), then fill in with the general searches.
+
+**Virtual (from home, for people nearby)**
+
+- GoFundMe campaigns near them: search `site:gofundme.com/f [town] [state]` with words like `family`, `fire`, `medical`, `funeral`, `newborn`, `accident`. Follow the fundraiser rules in step 2.
+- Online wish lists and "give online" pages for local shelters, food banks, children's hospitals, Ronald McDonald Houses, foster-care programs and animal shelters (`[org] wish list`, `[org] Amazon wish list`, `[food bank] virtual food drive`).
+- Classroom projects at nearby public schools (DonorsChoose lets you search by city or school).
+- Things that take only time at home: cards and letters for hospitalized kids, seniors or service members; online volunteering; sharing a local drive with friends.
+
+**Local (go together)**
+
+- `[town] [month] [year] toy drive`, `coat drive`, `food drive`, `giving tree`, `angel tree`, `adopt a family`
+- `[town] food bank volunteer`, `[town] family volunteer opportunities kids`
+- `[nearest children's hospital] donation drop off`, `[town] blood drive [month]`
+- `[county] warming center volunteer` (in winter), `[town] community events calendar [month]`
+
+Local news "how to help this season" roundups and city guides are the best places to find leads. Check the article's own date first (many are from past years), use it only to find names, then open each organizer's own page.
+
+Think about the season. November and December bring toy, coat, food and giving-tree drives, and by mid-December many have closed, so lead with what's still open this week. January brings MLK Day of Service (US). Spring brings cleanups, late summer brings back-to-school drives.
+
+Aim for up to 10 to 20 listings in each tab. Fewer is fine: a short list of real things beats a long list of guesses.
+
+Search results and fetched pages can be old copies. Go by the dates written on the page itself, not by when the search engine or your tool says it saw the page.
+
+## Step 2: Check each one on its own page
+
+Open each listing's own page, not a directory or a social repost. If a link redirects to a new address, follow it and use the new address. From the page, note what it is, who runs it, the dates or deadline for this season, where, what to bring or do, the youngest age allowed, and whether it costs only time or things already at home (`free`).
+
+Give each one a status:
+
+- **confirmed**: the page shows it's running this season (dates for this season, or this year in its name or post date), even if it gives no end date
+- **ongoing**: a year-round program (a food pantry, a hospital toy closet, a wish list)
+- **watching**: likely, but not confirmed yet. Say what's missing, for example "This year's dates aren't posted yet."
+
+Tricky cases:
+
+- **A date with no year** ("Wednesday, December 23"): if the weekday matches this year, treat it as this year and say so in the details. If there's no weekday ("Dec. 31"), use it only when the page itself is dated this season; otherwise mark it watching.
+- **An old post with current-looking links**: if the post or page is dated a past year, mark it watching, even if its forms or links look new.
+- **Two different dates on one page**: go by the main text, and mark it watching if the difference decides whether it's still open.
+- **A finder or calendar page that won't load** (many blood-drive and volunteer finders only load in a full browser): list the local chapter or center as ongoing, with the finder as the link, and say "search your ZIP on this page for dates."
+- **A program whose holiday part has ended**: list the year-round part only if it's open now, and say the holiday part closed.
+
+### GoFundMe and other fundraisers
+
+These are real people in hard moments, so be careful and kind:
+
+- Only list a campaign you opened on GoFundMe itself (`gofundme.com/f/...`). Never list one from a social post or another site alone.
+- Keep it only if the person being helped is in or near the person's area (by the organizer's city, or by the story and a local news report), it was started in about the last 3 months, and it is still taking donations (skip "Donations paused" or closed ones). The date shown next to the organizer's name is the start date. If a page shows no date at all, leave it out.
+- Search engines tend to show older, popular campaigns first, so many pages won't qualify. Open up to about 15. If none qualify, that's a normal result: add one card in the Virtual tab linking to GoFundMe's page for the city if it loaded, or else to https://www.gofundme.com/c/safety/safely-use-gofundme, marked ongoing, and say in the notes that no recent local campaign could be confirmed.
+- Prefer campaigns where the page says how the organizer knows the person being helped and how the money will be used, where friends and family are giving, and where local news has covered the story. If the page shows "Donation protected", you can say so.
+- Leave out anything that looks copied, is vague about who gets the money, or is far from the area.
+- On the card, give only what the page shows publicly: the campaign title, the organizer's city, what the money is for in one plain sentence, and the amount raised and the goal. Don't add personal details about the family from other sources.
+- Always remind the person to read the campaign before giving.
+
+Tag each listing with the causes it clearly serves, in the person's own words for them (a children's hospital wish list serves "kids in the hospital"; a veterans' home serves "veterans"). Don't stretch a tag to make a listing fit.
+
+Leave out anything that has already ended, anything you only saw in a search snippet, and anything whose page wouldn't load and no other source confirms. Keep a short list of what you left out and why, for the notes.
+
+## Step 3: Plan the daily calendar
+
+For every day in the window (up to 3 months), write two short ideas: one **virtual** and one **local**. A child should be able to understand each one ("Write a card for a kid in the hospital", "Take cookies to a fire station").
+
+- On days that line up with a real deadline or event you confirmed, use it ("Last day for the giving tree") and set `linked` to "virtual", "local" or "both" for the idea that ties to it.
+- Most virtual days should be free, because free acts count as service too: call a loved one, check on a neighbor or a friend having a hard month, send a thank-you text, write a card, leave a kind review, share a local drive. Point to a listing from the Virtual tab when one fits.
+- Leave gifts with a dollar amount off the calendar. The **service-engine-budget** skill adds a gift, with its `cost`, only once the person approves it. With no budget, an occasional small gift idea without a cost is fine, or none if they asked for free ideas only.
+- Lean the ideas toward their causes when you can (a card for a veteran, a wish-list item for a women's shelter).
+- Local ideas: things a family can do in an hour, including drop-offs that suit the youngest helper.
+- Vary the ideas. Simple acts can come back now and then (once a week is plenty), but word them a little differently and don't stack the same one on back-to-back days. If they mentioned a tradition they follow (Light the World, Advent, Ramadan, Mitzvah Day), lean the ideas that way. Don't assume one.
+
+## Step 4: Build the dashboard
+
+If you can make a page or artifact, read `assets/dashboard-template.html` and build from it. Change **only** the `DATA` block near the bottom; the page draws itself from that data. Fill in:
+
+- `place`, `checked` (today), `window`, `last` (the last day of the window), `youngest` (the youngest helper's age, or null)
+- `items`: one entry per listing. Set `mode` to "virtual" or "local", and `kind` to one of: Neighbors (GoFundMe and other people in need), Wish lists, Classrooms, From home, Food, Toys, Coats, Hospital, Blood, Hands-on, Giving, Faith & community, Animals, Seniors, Schools. Give each one `name`, `org`, `when` (in words), `where` (on Virtual cards this reads as who it's for, like "For Boise families"), `details` (one or two sentences), `status` and `free`. Use the listing's own page as `url`. Set `end` only when the page gives a last day. Set `minAge` to the youngest age the page allows; to 0 for drop-offs, wish lists and at-home acts a child can join in; or null when the page doesn't say. For GoFundMe or any other page with a fundraising progress bar, add `raised` and `goal` from the page. Give each item `causes: [...]` from step 2.
+- `causes`: the causes from the profile, in their words, or `[]`. The page puts listings for their causes first (after anything closing within a week) and adds an "Our causes" filter.
+- `ahead`: up to 6 dates worth knowing after the next few weeks: confirmed deadlines and events, or the dated days of service in `where-to-look.md` that fall in the window. Fewer is fine.
+- `days`: from step 3, keyed by `YYYY-MM-DD`, each with `virtual` and `local`
+- `budget`: if the profile has one, `{month: "YYYY-MM", amount, suggested: [], given: []}` for the current month; otherwise `null` (the budget section then stays hidden). Keep any `suggested` and `given` entries from an earlier version of the page.
+- `notes`: when and how you researched, what you couldn't confirm, a reminder to read any fundraiser before giving, and that nothing here signs anyone up
+
+Keep text plain: one or two short sentences per card. Before you finish, check that every `kind` is from the list and that the DATA block is valid JavaScript (run it if you can).
+
+If you can't make a page, give the same thing in chat: a Virtual section then a Local section, each with "Closing soon" first and a link on every item, then "Still watching", then the calendar as a day-by-day list with both ideas.
+
+## Step 5: Wrap up
+
+After the dashboard, send a short message:
+
+- How many listings in each tab, and the nearest deadline
+- What you couldn't confirm, in a line or two
+- A reminder to check each page before going or giving, since dates and campaigns change
+- An offer to check again: "Want me to check again next week and show you only what's new? Come back to this chat and say *update my Service Engine*." If your app can run a scheduled or recurring task, offer to set up a weekly check instead.
+
+If they have a budget, go straight on to the **service-engine-budget** skill to suggest gifts from what you just checked. If that skill isn't available, suggest 2 to 4 specific gifts for their causes as a numbered list and ask which they approve.
+
+## Updating the Service Engine
+
+When they ask to update it, start from the listings you gave them before. Search again, recheck each page, move newly confirmed items out of "watching", drop what has ended or stopped taking donations, add new finds, extend the calendar, and rebuild the dashboard, keeping the `budget` block as it was. In chat, list **only what changed**: new, newly confirmed, ended, and the next deadline. With a budget, hand off to the Budget skill for fresh suggestions.
+
+## Things to avoid
+
+- No dates, addresses, deadlines or amounts from memory or from a past year
+- No signing up, donating, messaging or calling anyone on the person's behalf
+- No personal details about the user beyond the town or ZIP, and none about fundraiser families beyond what the campaign page shows
+- Don't present a guess as a fact. "Still watching" is a good answer.
+- Never list the address of a domestic violence shelter or safe house. Link only to its public donation or wish-list page.
+- Don't list a fundraiser or "charity" with no clear organizer, no address or history, or only a payment link. Leave it out and mention it in the notes.
