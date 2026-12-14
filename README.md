@@ -11,6 +11,36 @@ Your Claude searches for drives, wish lists, local fundraisers and volunteer shi
 
 Made by Amanda Filomena at [Build With Limits](https://buildwithlimits.com/guides/service-engine).
 
+## Demo
+
+![The Service Engine dashboard, cycling through the overview, ways to help, budget and daily calendar](docs/demo/demo.gif)
+
+This is a made-up town, so every listing is a placeholder. [Open the interactive example](https://buildwithlimits.com/service-engine/example.html) to click through the tabs, filters and calendar.
+
+Here's roughly how a first run goes:
+
+> **You:** Build me a Service Engine for Springfield.
+>
+> **Claude:** A few quick questions. How far will you drive? Through what date should I look? How old is the youngest helper? Which causes matter most to you? Do you want a monthly giving budget?
+>
+> **You:** 15 miles, through March. My youngest is 4. Women and children, and veterans. $30 a month.
+>
+> **Claude:** *(opens each organizer's page, then builds the dashboard)* I found 9 ways to help that are open now, 6 of them from home. Your causes are at the top. For your $30, I'd suggest: 1. the family shelter wish list ($10), 2. the online food drive ($10), 3. a local family's fundraiser after a house fire ($5). Which do you approve?
+>
+> **You:** Yes to 1.
+>
+> **Claude:** Done. $10 approved for the shelter wish list. You give on its own page, and $20 is left to plan.
+
+<details>
+<summary>Screens from the example</summary>
+
+| | |
+|---|---|
+| ![Overview with today's good thing](docs/demo/1-dashboard.png) | ![Ways to help, filtered by kind and cause](docs/demo/2-ways-to-help.png) |
+| ![Service budget with suggestions waiting for a yes](docs/demo/3-budget.png) | ![A good thing to do every day](docs/demo/4-calendar.png) |
+
+</details>
+
 ## What's inside
 
 | Skill | What it does |
